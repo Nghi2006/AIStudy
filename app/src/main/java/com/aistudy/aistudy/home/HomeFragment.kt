@@ -140,7 +140,9 @@ class HomeFragment : Fragment() {
         this.qaDao = qaDao
         currentUserId = userId
 
-        val fullName = user?.fullName ?: ""
+        val fullName = user?.fullName.takeIf { !it.isNullOrBlank() }
+            ?: user?.email?.substringBefore("@")
+            ?: ""
         val xp = profile?.xp ?: 0
         val streak = profile?.streak ?: 0
         val level = XpRules.levelFromXp(xp)

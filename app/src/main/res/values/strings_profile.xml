@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_edit_title">Edit Profile</string>
+    <string name="profile_edit_button">Edit</string>
+    <string name="profile_edit_back">Back</string>
+    <string name="profile_edit_personal_info">Personal Information</string>
+    <string name="profile_edit_fullname">Full Name / Display Name</string>
+    <string name="profile_edit_fullname_hint">Enter your name</string>
+    <string name="profile_edit_email">Email Address</string>
+    <string name="profile_edit_level_title">Education Level</string>
+    <string name="profile_edit_subjects_title">Target Subjects</string>
+    <string name="profile_edit_style_title">AI Explanation Style</string>
+    <string name="profile_edit_password_header">Change Password (Optional)</string>
+    <string name="profile_edit_current_password">Current Password</string>
+    <string name="profile_edit_current_password_hint">Enter current password</string>
+    <string name="profile_edit_new_password">New Password</string>
+    <string name="profile_edit_new_password_hint">Min 6 characters</string>
+    <string name="profile_edit_confirm_password">Confirm New Password</string>
+    <string name="profile_edit_confirm_password_hint">Re-enter new password</string>
+    <string name="profile_edit_save">Save Changes</string>
+    <string name="profile_edit_success">Profile updated successfully!</string>
+    <string name="profile_edit_error_fullname_empty">Full name cannot be empty!</string>
+    <string name="profile_edit_error_current_password_empty">Please enter current password to change password!</string>
+    <string name="profile_edit_error_current_password_wrong">Current password is incorrect!</string>
+    <string name="profile_edit_error_new_password_short">New password must be at least 6 characters!</string>
+    <string name="profile_edit_error_confirm_mismatch">New passwords do not match!</string>
+</resources>

@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/auth_background"
+    android:orientation="vertical">
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/profile_edit_back"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/auth_foreground" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="@string/profile_edit_title"
+            android:textColor="@color/auth_foreground"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Thông tin cá nhân -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/profile_edit_personal_info"
+                android:textColor="@color/auth_brand"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- Họ và tên -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/profile_edit_fullname"
+                android:textColor="@color/auth_foreground"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/edit_full_name"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:autofillHints="name"
+                android:background="@drawable/bg_auth_input"
+                android:hint="@string/profile_edit_fullname_hint"
+                android:inputType="textPersonName"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/auth_foreground"
+                android:textColorHint="@color/auth_muted_foreground"
+                android:textSize="14sp" />
+
+            <!-- Email (read-only) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/profile_edit_email"
+                android:textColor="@color/auth_foreground"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/edit_email"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:autofillHints="emailAddress"
+                android:background="@drawable/bg_auth_input"
+                android:enabled="false"
+                android:inputType="textEmailAddress"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/auth_muted_foreground"
+                android:textSize="14sp" />
+
+            <!-- Trình độ học vấn -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/profile_edit_level_title"
+                android:textColor="@color/auth_brand"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/choice_level_junior"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_onboarding_choice"
+                    android:gravity="center"
+                    android:text="@string/onboarding_level_junior"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/choice_level_high"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_onboarding_choice"
+                    android:gravity="center"
+                    android:text="@string/onboarding_level_high"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/choice_level_uni"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_onboarding_choice"
+                    android:gravity="center"
+                    android:text="@string/onboarding_level_uni"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Môn học quan tâm -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/profile_edit_subjects_title"
+                android:textColor="@color/auth_brand"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:columnCount="2"
+                android:rowCount="3">
+
+                <TextView
+                    android:id="@+id/choice_subject_math"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_onboarding_subject"
+                    android:gravity="center"
+                    android:text="@string/onboarding_subject_math"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/choice_subject_science"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_onboarding_subject"
+                    android:gravity="center"
+                    android:text="@string/onboarding_subject_science"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/choice_subject_code"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_onboarding_subject"
+                    android:gravity="center"
+                    android:text="@string/onboarding_subject_code"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/choice_subject_history"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_onboarding_subject"
+                    android:gravity="center"
+                    android:text="@string/onboarding_subject_history"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/choice_subject_language"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_onboarding_subject"
+                    android:gravity="center"
+                    android:text="@string/onboarding_subject_language"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/choice_subject_other"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/bg_onboarding_subject"
+                    android:gravity="center"
+                    android:text="@string/onboarding_subject_other"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="13sp" />
+            </GridLayout>
+
+            <!-- Phong cách giải bài -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/profile_edit_style_title"
+                android:textColor="@color/auth_brand"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/choice_style_short"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_onboarding_choice"
+                    android:gravity="center"
+                    android:text="@string/onboarding_style_short"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/choice_style_stepwise"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_onboarding_choice"
+                    android:gravity="center"
+                    android:text="@string/onboarding_style_stepwise"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/choice_style_detailed"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_onboarding_choice"
+                    android:gravity="center"
+                    android:text="@string/onboarding_style_detailed"
+                    android:textColor="@color/auth_foreground"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Mật khẩu -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/profile_edit_password_header"
+                android:textColor="@color/auth_brand"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/profile_edit_current_password"
+                android:textColor="@color/auth_foreground"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edit_current_password"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_auth_input"
+                android:hint="@string/profile_edit_current_password_hint"
+                android:inputType="textPassword"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/auth_foreground"
+                android:textColorHint="@color/auth_muted_foreground"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/profile_edit_new_password"
+                android:textColor="@color/auth_foreground"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edit_new_password"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_auth_input"
+                android:hint="@string/profile_edit_new_password_hint"
+                android:inputType="textPassword"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/auth_foreground"
+                android:textColorHint="@color/auth_muted_foreground"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/profile_edit_confirm_password"
+                android:textColor="@color/auth_foreground"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/edit_confirm_password"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_auth_input"
+                android:hint="@string/profile_edit_confirm_password_hint"
+                android:inputType="textPassword"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/auth_foreground"
+                android:textColorHint="@color/auth_muted_foreground"
+                android:textSize="14sp" />
+
+            <!-- Nút Lưu -->
+            <Button
+                android:id="@+id/btn_save"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/bg_auth_button"
+                android:text="@string/profile_edit_save"
+                android:textAllCaps="false"
+                android:textColor="@color/auth_primary_foreground"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

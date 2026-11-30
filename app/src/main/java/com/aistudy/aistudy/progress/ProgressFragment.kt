@@ -43,6 +43,7 @@ class ProgressFragment : Fragment() {
     }
 
     private lateinit var tvUserEmail: TextView
+    private lateinit var btnEditProfile: TextView
     private lateinit var btnLogout: TextView
     private lateinit var tvXpTotal: TextView
     private lateinit var tvLevel: TextView
@@ -107,7 +108,17 @@ class ProgressFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         tvUserEmail = view.findViewById(R.id.tv_user_email)
+        btnEditProfile = view.findViewById(R.id.btn_edit_profile)
         btnLogout = view.findViewById(R.id.btn_logout)
+
+        btnEditProfile.setOnClickListener {
+            val intent = Intent(requireContext(), EditProfileActivity::class.java)
+            if (currentUserId != -1L) {
+                intent.putExtra("user_id", currentUserId)
+            }
+            startActivity(intent)
+        }
+        btnLogout.setOnClickListener { logout() }
         tvXpTotal = view.findViewById(R.id.tv_xp_total)
         tvLevel = view.findViewById(R.id.tv_level)
         tvXpPercent = view.findViewById(R.id.tv_xp_percent)
@@ -198,7 +209,12 @@ class ProgressFragment : Fragment() {
 
         val db = AppDatabase.getInstance(requireContext())
         val user = db.userDao().getById(userId)
-        tvUserEmail.text = user?.email ?: ""
+        val fullName = user?.fullName?.trim()
+        if (!fullName.isNullOrEmpty()) {
+            tvUserEmail.text = "$fullName • ${user.email}"
+        } else {
+            tvUserEmail.text = user?.email ?: ""
+        }
 
         val profileDao = db.profileDao()
         this.profileDao = profileDao

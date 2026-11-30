@@ -45,6 +45,9 @@
         <activity
             android:name=".quiz.QuizActivity"
             android:exported="false" />
+        <activity
+            android:name=".progress.EditProfileActivity"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
