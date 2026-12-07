@@ -7,8 +7,14 @@
     <string name="ask_send">Send</string>
     <string name="ask_sending">AI is thinking…</string>
     <string name="ask_empty">Please enter a question.</string>
-    <string name="ask_no_api_key">GEMINI_API_KEY not set in local.properties</string>
-    <string name="ask_error">Could not get AI response. Try again.</string>
+    <string name="ask_no_api_key">GEMINI_API_KEY is not set in local.properties</string>
+    <string name="ask_error">Could not get AI response. Please try again.</string>
+    <string name="ask_error_no_internet">No internet connection. Please check your network and try again.</string>
+    <string name="ask_error_api">Gemini API error. Please try again.</string>
+    <string name="ask_error_quota">API usage limit reached or quota depleted.</string>
+    <string name="ask_error_auth">Invalid API key or access denied.</string>
+    <string name="ask_error_server">Gemini service is temporarily unavailable. Try again later.</string>
+    <string name="ask_retry">Retry</string>
     <string name="ask_suggestions_title">Suggestions</string>
     <string name="ask_suggestion_1">Solve quadratic: x² - 5x + 6 = 0</string>
     <string name="ask_suggestion_2">How is a eukaryotic cell different from a prokaryotic cell?</string>

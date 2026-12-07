@@ -26,6 +26,7 @@ import com.aistudy.aistudy.database.QuizItem
 import com.aistudy.aistudy.database.QuizItemDao
 import com.aistudy.aistudy.database.QuizSession
 import com.aistudy.aistudy.database.QuizSessionDao
+import com.aistudy.aistudy.util.MathUtils
 import com.aistudy.aistudy.xp.XpRules
 import com.google.android.material.button.MaterialButton
 import org.json.JSONArray
@@ -258,9 +259,9 @@ class QuizActivity : AppCompatActivity() {
             tvFeedbackResult.setText(R.string.quiz_incorrect)
             tvFeedbackResult.setTextColor(ContextCompat.getColor(this, R.color.streak))
             tvFeedbackCorrect.visibility = View.VISIBLE
-            tvFeedbackCorrect.text = getString(R.string.quiz_correct_answer_label, item.correctAnswer)
+            tvFeedbackCorrect.text = getString(R.string.quiz_correct_answer_label, MathUtils.formatMath(item.correctAnswer))
         }
-        tvExplanation.text = if (item.explanation.isNullOrEmpty()) "—" else item.explanation
+        tvExplanation.text = if (item.explanation.isNullOrEmpty()) "—" else MathUtils.formatMath(item.explanation)
 
         setInputsEnabled(false)
         if (currentIndex < items.size - 1) {
@@ -295,7 +296,7 @@ class QuizActivity : AppCompatActivity() {
         val item = items[currentIndex]
         tvProgress.text = getString(R.string.quiz_progress, currentIndex + 1, items.size)
         tvItemType.text = typeLabel(item.type)
-        tvPrompt.text = item.prompt
+        tvPrompt.text = MathUtils.formatMath(item.prompt)
         layoutFeedback.visibility = View.GONE
         btnPrimary.setText(R.string.quiz_check)
         setInputsEnabled(true)
@@ -313,7 +314,7 @@ class QuizActivity : AppCompatActivity() {
                     val option = options.getString(i)
                     val rb = RadioButton(this)
                     rb.id = View.generateViewId()
-                    rb.text = option
+                    rb.text = MathUtils.formatMath(option)
                     rb.setTextColor(ContextCompat.getColor(this, R.color.auth_foreground))
                     rb.setPadding(8, 16, 8, 16)
                     groupOptions.addView(rb)
@@ -378,6 +379,7 @@ class QuizActivity : AppCompatActivity() {
             .append("- Create exactly ").append(TARGET_ITEMS).append(" items\n")
             .append("- Mix types: include at least one mcq, one short, one blank if possible\n")
             .append("- For mcq: options must have exactly 4 distinct choices; correctAnswer must equal one option exactly\n")
+            .append("- Format mathematical expressions cleanly (e.g. f'(x), (x-1)^2) without spaces inside parentheses or around function names\n")
             .append("- Subject: ").append(subject).append("\n")
             .append("- Questions must be based on the source material below (similar concepts, not identical copies)\n")
             .append("- English only\n\n")

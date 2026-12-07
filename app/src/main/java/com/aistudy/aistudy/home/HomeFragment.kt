@@ -18,6 +18,7 @@ import com.aistudy.aistudy.auth.LoginActivity
 import com.aistudy.aistudy.database.AppDatabase
 import com.aistudy.aistudy.database.QuestionAnswerDao
 import com.aistudy.aistudy.quiz.QuizActivity
+import com.aistudy.aistudy.util.MathUtils
 import com.aistudy.aistudy.xp.UnlockCatalog
 import com.aistudy.aistudy.xp.XpRules
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -167,7 +168,7 @@ class HomeFragment : Fragment() {
             latestQaId = latest.id
             latestSubject = latest.subject
             sectionRecent.visibility = View.VISIBLE
-            tvRecentQuestion.text = latest.question
+            tvRecentQuestion.text = MathUtils.formatMath(latest.question)
             tvRecentSubject.text = subjectLabel(latest.subject)
             val subjectCount = latest.subject?.let { qaDao.countBySubject(userId, it) } ?: 0
             if (subjectCount >= MIN_PRACTICE_QA) {

@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.aistudy.aistudy.R
 import com.aistudy.aistudy.database.QuestionAnswer
+import com.aistudy.aistudy.util.MathUtils
 
 class HistoryAdapter(
     private val listener: Listener,
@@ -47,7 +48,7 @@ class HistoryAdapter(
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val qa = items[position]
-        holder.tvQuestion.text = qa.question
+        holder.tvQuestion.text = MathUtils.formatMath(qa.question)
         holder.tvSubject.text = labelProvider.label(qa.subject)
         holder.tvTime.text = timeProvider.format(qa.createdAt)
         val starColor = if (qa.starred) {

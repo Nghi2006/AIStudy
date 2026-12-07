@@ -27,6 +27,7 @@ import com.aistudy.aistudy.database.ProfileDao
 import com.aistudy.aistudy.database.QuestionAnswer
 import com.aistudy.aistudy.database.QuestionAnswerDao
 import com.aistudy.aistudy.quiz.QuizActivity
+import com.aistudy.aistudy.util.MathUtils
 import com.aistudy.aistudy.xp.XpRules
 import com.google.android.material.button.MaterialButton
 import org.json.JSONArray
@@ -124,8 +125,8 @@ class AnswerActivity : AppCompatActivity() {
 
         btnBack.setOnClickListener { finish() }
         tvSubject.text = subjectLabel(item.subject)
-        tvQuestion.text = item.question
-        tvFinalAnswer.text = item.finalAnswer
+        tvQuestion.text = MathUtils.formatMath(item.question)
+        tvFinalAnswer.text = MathUtils.formatMath(item.finalAnswer)
         tvDifficulty.text = difficultyLabel(item.difficulty)
         btnPractice.text = getString(R.string.quiz_practice_on, subjectLabel(item.subject))
         btnPractice.setOnClickListener {
@@ -154,7 +155,7 @@ class AnswerActivity : AppCompatActivity() {
             }
         } catch (e: Exception) {
             val error = TextView(this)
-            error.text = item.steps
+            error.text = MathUtils.formatMath(item.steps)
             error.setTextColor(getColor(R.color.auth_foreground))
             layoutSteps.addView(error)
         }
@@ -220,7 +221,7 @@ class AnswerActivity : AppCompatActivity() {
         styleExtraButtons()
         val cached = readExtraField(key)
         if (!cached.isNullOrEmpty()) {
-            tvExtras.text = cached
+            tvExtras.text = MathUtils.formatMath(cached)
             return
         }
         loadExtras(key)
@@ -250,7 +251,7 @@ class AnswerActivity : AppCompatActivity() {
                     if (text.isNullOrEmpty()) {
                         tvExtras.setText(R.string.answer_extras_error)
                     } else {
-                        tvExtras.text = text
+                        tvExtras.text = MathUtils.formatMath(text)
                     }
                 }
             } catch (e: Exception) {
@@ -308,6 +309,7 @@ class AnswerActivity : AppCompatActivity() {
                 "  \"mistakes\": [\"common mistake 1\", \"common mistake 2\"],\n" +
                 "  \"followUps\": [\"follow-up question 1\", \"follow-up question 2\"]\n" +
                 "}\n\n" +
+                "Rules for math formatting: format math expressions cleanly (e.g. f'(x), (x-1)^2) without spaces inside parentheses or around function names.\n\n" +
                 "Subject: ${item.subject}\n" +
                 "Difficulty: ${item.difficulty ?: "medium"}\n" +
                 "Question: ${item.question}\n" +
@@ -357,7 +359,7 @@ class AnswerActivity : AppCompatActivity() {
         val title = step.optString("title", "")
         if (title.isNotEmpty()) {
             val tvTitle = TextView(this)
-            tvTitle.text = title
+            tvTitle.text = MathUtils.formatMath(title)
             tvTitle.setTextColor(getColor(R.color.auth_foreground))
             tvTitle.textSize = 14f
             tvTitle.setTypeface(null, Typeface.BOLD)
@@ -366,7 +368,7 @@ class AnswerActivity : AppCompatActivity() {
 
         val body = step.optString("body", "")
         val tvBody = TextView(this)
-        tvBody.text = body
+        tvBody.text = MathUtils.formatMath(body)
         tvBody.setTextColor(getColor(R.color.auth_foreground))
         tvBody.textSize = 14f
         content.addView(tvBody)
@@ -374,7 +376,7 @@ class AnswerActivity : AppCompatActivity() {
         val expr = step.optString("expr", "")
         if (expr.isNotEmpty()) {
             val tvExpr = TextView(this)
-            tvExpr.text = expr
+            tvExpr.text = MathUtils.formatMath(expr)
             tvExpr.setTextColor(getColor(R.color.auth_foreground))
             tvExpr.textSize = 14f
             tvExpr.setTypeface(Typeface.MONOSPACE, Typeface.NORMAL)

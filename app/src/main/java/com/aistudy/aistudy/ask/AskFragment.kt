@@ -1,10 +1,12 @@
-
 package com.aistudy.aistudy.ask
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
 import android.text.TextUtils
@@ -17,6 +19,7 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -79,7 +82,12 @@ class AskFragment : Fragment() {
     private lateinit var layoutImagePreview: LinearLayout
     private lateinit var imgPreview: ImageView
 
+    private lateinit var layoutError: View
+    private lateinit var tvErrorMessage: TextView
+    private lateinit var btnRetry: MaterialButton
+
     private var executor: ExecutorService? = null
+    private var isLoading = false
 
     private var selectedImageFile: File? = null
     private var selectedMimeType: String? = null
@@ -161,9 +169,15 @@ class AskFragment : Fragment() {
         progressLoading = view.findViewById(R.id.progress_loading)
         layoutImagePreview = view.findViewById(R.id.layout_image_preview)
         imgPreview = view.findViewById(R.id.img_preview)
+
+        layoutError = view.findViewById(R.id.layout_error)
+        tvErrorMessage = view.findViewById(R.id.tv_error_message)
+        btnRetry = view.findViewById(R.id.btn_retry)
+
         executor = Executors.newSingleThreadExecutor()
 
         btnSend.setOnClickListener { submitQuestion() }
+        btnRetry.setOnClickListener { submitQuestion() }
         btnCamera.setOnClickListener { ensureCameraPermission() }
         btnGallery.setOnClickListener { ensureGalleryPermission() }
         view.findViewById<View>(R.id.btn_remove_image).setOnClickListener { clearSelectedImage() }
@@ -277,7 +291,20 @@ class AskFragment : Fragment() {
         layoutImagePreview.visibility = View.GONE
     }
 
+    private fun isNetworkAvailable(): Boolean {
+        val context = context ?: return false
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return true
+        val network = cm.activeNetwork ?: return false
+        val capabilities = cm.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    }
+
     private fun submitQuestion() {
+        if (isLoading) {
+            Log.d(TAG, "submitQuestion ignored: request already in progress")
+            return
+        }
+
         var question = editQuestion.text.toString().trim()
         val hasImage = selectedImageFile?.exists() == true
 
@@ -296,6 +323,7 @@ class AskFragment : Fragment() {
                     " apiKey=${maskKey(BuildConfig.GEMINI_API_KEY)}"
         )
 
+        hideError()
         setLoading(true)
 
         val prefs = requireContext().getSharedPreferences(LoginActivity.PREFS_AUTH, 0)
@@ -317,6 +345,11 @@ class AskFragment : Fragment() {
         val useImage = hasImage
 
         executor?.execute {
+            if (!isNetworkAvailable()) {
+                showError(getString(R.string.ask_error_no_internet))
+                return@execute
+            }
+
             try {
                 var imageBase64: String? = null
                 var imagePath: String? = null
@@ -343,7 +376,7 @@ class AskFragment : Fragment() {
 
                 if (raw.isEmpty()) {
                     Log.e(TAG, "Gemini returned empty text")
-                    showError(getString(R.string.ask_error))
+                    showError(getString(R.string.ask_error_api))
                     return@execute
                 }
 
@@ -395,18 +428,28 @@ class AskFragment : Fragment() {
                     Log.d(TAG, "xp updated to ${profile.xp}")
                 }
 
+                if (!isAdded) return@execute
+
                 requireActivity().runOnUiThread {
                     Log.d(TAG, "opening AnswerActivity qaId=$qaId")
                     setLoading(false)
+                    hideError()
                     clearSelectedImage()
                     editQuestion.setText("")
                     val intent = Intent(requireContext(), AnswerActivity::class.java)
                     intent.putExtra(AnswerActivity.EXTRA_QA_ID, qaId)
                     startActivity(intent)
                 }
+            } catch (e: java.io.IOException) {
+                Log.e(TAG, "Network error during Gemini request", e)
+                showError(getString(R.string.ask_error_no_internet))
+            } catch (e: IllegalStateException) {
+                Log.e(TAG, "API key configuration error", e)
+                showError(getString(R.string.ask_no_api_key))
             } catch (e: Exception) {
-                Log.e(TAG, "submit failed", e)
-                showError(getString(R.string.ask_error))
+                Log.e(TAG, "Gemini request or parsing failed", e)
+                val msg = e.message ?: getString(R.string.ask_error_api)
+                showError(msg)
             }
         }
     }
@@ -415,14 +458,30 @@ class AskFragment : Fragment() {
         if (!isAdded) return
         requireActivity().runOnUiThread {
             setLoading(false)
-            Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+            tvErrorMessage.text = message
+            layoutError.visibility = View.VISIBLE
         }
     }
 
+    private fun hideError() {
+        if (!isAdded) return
+        tvErrorMessage.text = ""
+        layoutError.visibility = View.GONE
+    }
+
     private fun setLoading(loading: Boolean) {
+        isLoading = loading
+        editQuestion.isEnabled = !loading
         btnSend.isEnabled = !loading
         btnCamera.isEnabled = !loading
         btnGallery.isEnabled = !loading
+        btnRetry.isEnabled = !loading
+        view?.findViewById<View>(R.id.btn_remove_image)?.isEnabled = !loading
+        view?.findViewById<View>(R.id.btn_suggestion_1)?.isEnabled = !loading
+        view?.findViewById<View>(R.id.btn_suggestion_2)?.isEnabled = !loading
+        view?.findViewById<View>(R.id.btn_suggestion_3)?.isEnabled = !loading
+        view?.findViewById<View>(R.id.btn_suggestion_4)?.isEnabled = !loading
+
         btnSend.setText(if (loading) R.string.ask_sending else R.string.ask_send)
         progressLoading.visibility = if (loading) View.VISIBLE else View.GONE
     }
@@ -443,6 +502,12 @@ class AskFragment : Fragment() {
         return "You are AI Study Mentor, a study tutor in English for a $levelText.\n" +
                 styleText + "\n" +
                 "Always answer in English. Put math formulas in the \"expr\" field of the matching step.\n" +
+                "IMPORTANT MATH FORMATTING RULES:\n" +
+                "- Format mathematical expressions cleanly using standard notation.\n" +
+                "- Do NOT insert extra spaces inside function calls or derivatives (e.g. write f'(x), NOT f ' ( x )).\n" +
+                "- Do NOT insert spaces around parentheses or digits in expressions (e.g. write (x - 1)(x - 2)^2, NOT ( x - 1 ) ( x - 2 ) ^ 2).\n" +
+                "- Use standard superscripts (², ³, ⁿ, ˣ) or clean caret notation (^2, ^3) without spaces.\n" +
+                "- Use standard math symbols where applicable (√, ±, ≤, ≥, ≠, ×, ÷, π, θ, ∞, →).\n" +
                 "Classify the subject correctly (math/science/code/history/language/other).\n" +
                 "Also rate difficulty as easy, medium, or hard for this student.\n" +
                 "If an image is attached, read the problem from the image carefully.\n\n" +
